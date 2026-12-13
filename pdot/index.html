@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>PDOT Support | Overtime slips and work log</title>
+<meta name="description" content="Learn how to enter tour hours in PDOT, check overnight dates, save or edit a PDF, find a saved slip and contact support.">
+<style>
+:root {
+  --canvas:#f4f6fa; --paper:#fff; --ink:#141c35; --muted:#475775;
+  --line:#e2e7f0; --blue:#254ad8; --tint:#edf2ff;
+  --pad:clamp(1.2rem,4.5vw,2.5rem);
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --canvas:#0b0e17; --paper:#171c29; --ink:#f2f5ff; --muted:#c1c9de;
+    --line:#303a52; --blue:#96afff; --tint:#223152;
+  }
+}
+* {box-sizing:border-box}
+body {
+  margin:0; background:var(--canvas); color:var(--ink);
+  font:1.03rem/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  overflow-wrap:anywhere;
+}
+.wrap {width:min(100% - 2rem,63rem); margin:clamp(1rem,4vw,3.5rem) auto 0}
+a {color:var(--blue); text-underline-offset:.2em}
+a:focus-visible,summary:focus-visible {outline:.18rem solid currentColor; outline-offset:.2rem; border-radius:.2rem}
+.skip {position:absolute; top:.5rem; left:.75rem; background:var(--paper); padding:.6rem 1rem; z-index:1}
+.skip:not(:focus) {clip-path:inset(50%); width:1px; height:1px; overflow:hidden}
+header {
+  background:linear-gradient(120deg,#102455,#214ead); border-radius:1.45rem;
+  padding:calc(var(--pad) * .72) var(--pad) var(--pad); color:white;
+}
+.bar,.brand,footer,.email {display:flex; align-items:center; gap:.6rem}
+.bar,footer {justify-content:space-between; flex-wrap:wrap}
+.brand {font-size:1.35rem; letter-spacing:-.04em; font-weight:700}
+.bar a,footer a,nav a {display:flex; align-items:center; min-height:44px; font-size:.95rem}
+.bar a {color:inherit}
+h1,h2,p,ol,dl,dd {margin:0}
+h1,h2 {line-height:1.16; text-wrap:balance}
+h1 {font-size:clamp(2rem,6vw,3.2rem); margin:1.35rem 0 .55rem; letter-spacing:-.045em}
+header p {max-width:43ch; color:#e0eaff; font-size:clamp(1rem,2vw,1.15rem); line-height:1.45}
+.layout {display:grid; grid-template-columns:13rem minmax(0,1fr); gap:1.5rem; align-items:start; margin-top:1.25rem}
+nav {padding:.8rem .45rem}
+nav h2 {font-size:.82rem; color:var(--muted); text-transform:uppercase; letter-spacing:.075em; padding:.5rem}
+nav a {font-weight:550; line-height:1.3; padding:.45rem .5rem; text-decoration:none; border-radius:.6rem}
+nav a:hover,nav a:focus-visible {text-decoration:underline; background:var(--tint)}
+main {background:var(--paper); padding:0 var(--pad); border:1px solid var(--line); border-radius:1.45rem}
+section {padding:var(--pad) 0; scroll-margin-top:.3rem}
+section + section {border-top:1px solid var(--line)}
+h2 {font-size:clamp(1.38rem,3.2vw,1.72rem); letter-spacing:-.035em; margin-bottom:.8rem}
+p,dd,li {color:var(--muted)}
+p + p,ol,dl,dl + p {margin-top:1rem}
+strong,dt {color:var(--ink); font-weight:650}
+ol {padding-left:1.5rem}
+li {padding-left:.25rem}
+li + li,dd + dt {margin-top:.7rem}
+li::marker {color:var(--blue); font-weight:700}
+.example {
+  border-radius:1rem; padding:1rem 1.15rem; background:var(--tint); margin-top:1.1rem;
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.35rem .65rem;
+  line-height:1.4; font-variant-numeric:tabular-nums;
+}
+.example dt {margin:0; font-size:.95rem}
+.example dd {text-align:right; color:var(--ink); font-weight:550}
+.example .total {font-weight:700; color:var(--blue); padding-top:.45rem; font-size:1.1rem}
+details {border-bottom:1px solid var(--line)}
+details:last-child {border:0}
+summary {padding:.85rem 0; font-weight:650; cursor:pointer; line-height:1.4; min-height:44px}
+summary::marker,summary:hover {color:var(--blue)}
+details p {padding-bottom:1rem}
+.email {
+  background:#254ad8; color:white; border-radius:2rem; width:fit-content; max-width:100%;
+  font-weight:600; padding:.7rem 1.2rem; margin-top:1.2rem; text-decoration:none;
+}
+.email svg {flex:none}
+.email:hover {text-decoration:underline}
+.email:focus-visible {outline-color:var(--blue)}
+footer {color:var(--muted); font-size:.9rem; padding:.8rem .5rem 1.5rem}
+@media (min-width:49rem) and (min-height:33rem) {nav {position:sticky; top:1rem}}
+@media (max-width:48.99rem) {
+  .layout {grid-template-columns:minmax(0,1fr); gap:.8rem; margin-top:.8rem}
+  nav {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); padding:0}
+  nav h2 {grid-column:1/-1; margin:0}
+  nav a {padding:.4rem .5rem; min-height:44px}
+}
+@media (max-width:24rem) {
+  .wrap {width:calc(100% - 1.25rem); margin-top:.625rem}
+  nav {grid-template-columns:repeat(2,minmax(0,1fr))}
+  nav a {font-size:.9rem}
+  .example {grid-template-columns:1fr}
+  .example dd {text-align:left}
+  .example dd + dt {padding-top:.65rem}
+  .example dd.total {padding:0}
+  .email {padding:.65rem .85rem; font-size:.95rem}
+}
+@media print {
+  :root {--canvas:white; --paper:white; --ink:black; --blue:black; --muted:#222; --tint:white; --pad:1rem}
+  body {font-size:11pt}
+  .wrap {width:100%; margin:0}
+  .layout {display:block}
+  header,header p,main,.email {padding:0; background:white; color:black; border:none}
+  .skip,nav,.bar,footer,.email svg {display:none}
+  h1,h2,dt,summary {break-after:avoid}
+  .example,li,details {break-inside:avoid}
+  details::details-content {display:block; content-visibility:visible}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#start">Skip to instructions</a>
+<div class="wrap" id="top">
+<header>
+  <div class="bar">
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 32 34" width="29" height="31" fill="none">
+        <path fill="currentColor" d="M5 1h13l7 7v20H5a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3Z"/>
+        <path fill="#adc6fb" d="M18 1v7h7Z"/>
+        <g stroke="#193d89" stroke-linecap="round" stroke-width="2">
+          <path d="M7 10h6M7 15h7M7 20h3"/>
+          <circle cx="22" cy="23" r="9" fill="white"/>
+          <path d="M22 18v5l3 2"/>
+        </g>
+      </svg>
+      PDOT
+    </div>
+    <a href="privacy.html">Privacy policy</a>
+  </div>
+  <h1>PDOT support</h1>
+  <p>Prepare an overtime slip, check your hours and find your saved PDFs.</p>
+</header>
+<div class="layout">
+  <nav aria-label="Support topics">
+    <h2>On this page</h2>
+    <a href="#start">Your first slip</a>
+    <a href="#overnight">Overnight tours</a>
+    <a href="#pdf">Save or print</a>
+    <a href="#log">Work log</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#help">Troubleshooting</a>
+    <a href="#contact">Contact support</a>
+  </nav>
+  <main>
+    <section id="start">
+      <h2>Your first slip</h2>
+      <p>PDOT opens with blank hours. To try a sample tour, tap the three dots at the top and choose <strong>Load example</strong>. Save any current work first. The example replaces the hours on the worksheet.</p>
+      <dl class="example" aria-label="Example tour">
+        <dt>Scheduled</dt><dd>08:00 – 16:35</dd>
+        <dt>Actual</dt><dd>08:00 – 18:05</dd>
+        <dt class="total">Overtime</dt><dd class="total">1 hr 30 min</dd>
+      </dl>
+      <p>To start over, choose <strong>Clear slip</strong> in the same menu, then <strong>Clear all entries</strong>. This removes the current hours and personal details. Saved slips stay in your log.</p>
+      <ol>
+        <li>Tap the form name at the top. Choose <strong>Investigative Unit</strong>, <strong>Unscheduled</strong>, <strong>Short Form</strong> or <strong>Highway District</strong>.</li>
+        <li>Check <strong>Work start</strong> and <strong>Work end</strong>. Tap each time under <strong>Scheduled</strong> and <strong>Actual</strong>. Enter four digits in 24-hour time, such as <strong>1635</strong> for 4:35 p.m., then tap <strong>Done</strong>.</li>
+        <li>Choose <strong>Cash</strong>, <strong>Time</strong> or <strong>Split</strong>. For a split, adjust the cash minutes and choose which portion comes first. Enter <strong>Travel time</strong> separately if it applies.</li>
+        <li>Add <strong>Officer details</strong> if needed. Check the total and tap <strong>Preview slip</strong>.</li>
+      </ol>
+    </section>
+    <section id="overnight">
+      <h2>Overnight tours</h2>
+      <p>With automatic dates, an end time earlier than the start rolls into the next day. For a tour starting at 22:00 on December 31 and ending at 06:00 on January 1, check that the dates under the two times show different days.</p>
+      <p>Tap <strong>Work end</strong> and choose <strong>Next day</strong> to set it yourself. To correct a single entry, tap the date under its time. Choose <strong>Restore automatic dates</strong> to undo manual date adjustments.</p>
+      <p>Working a regular day off? Turn on <strong>RDO</strong> and enter only your actual hours. PDOT counts the entire tour as overtime.</p>
+    </section>
+    <section id="pdf">
+      <h2>Save or print a PDF</h2>
+      <p>In the preview, choose <strong>Full pages</strong> to check both pages. Tap <strong>Edit</strong> to change the worksheet. Both pages are included in either PDF format.</p>
+      <dl>
+        <dt>Print-ready PDF</dt>
+        <dd>Choose this for a fixed copy. Tap <strong>Share or print</strong> and select a destination or printer.</dd>
+        <dt>Editable PDF</dt>
+        <dd>Choose this to fill in more fields later. Tap <strong>Files</strong> and open the saved copy in a PDF reader that supports fillable forms.</dd>
+      </dl>
+      <p>PDOT is an independent tool. It calculates hours and minutes and does not send slips to the NYPD or payroll. Check which form your command currently accepts before submitting.</p>
+    </section>
+    <section id="log">
+      <h2>Find a slip in your work log</h2>
+      <p>Tap <strong>Save to log</strong> in the preview to keep the selected PDF and a summary on this device. The open worksheet stays in memory and can be lost when the app closes.</p>
+      <p>Open <strong>Work log</strong> using the calendar icon. Select the highlighted date your work <strong>started</strong>, even if you finished after midnight. Monthly totals count identical work intervals once across multiple slips.</p>
+    </section>
+    <section id="privacy">
+      <h2>Protect your information</h2>
+      <p>PDOT works offline without an account. Tap the three dots and choose <strong>Privacy &amp; Settings</strong> to turn on <strong>App Lock</strong> or <strong>Hide in App Switcher</strong>.</p>
+      <p>To remove a saved slip, open it in the log and choose <strong>Delete slip</strong> from its menu. Manage backups and exported copies separately. Exported PDFs have no password. Share only with authorized recipients.</p>
+      <p><a href="privacy.html">Read the PDOT privacy policy</a></p>
+    </section>
+    <section id="help">
+      <h2>Troubleshooting</h2>
+      <details>
+        <summary>Why is Preview slip unavailable?</summary>
+        <p>Fill in every required time. Each tour must end after it starts and last at most 24 hours. On a scheduled day, your actual hours must cover the entire scheduled tour and include some overtime. For just one overtime minute, choose <strong>Cash</strong> or <strong>Time</strong>.</p>
+      </details>
+      <details>
+        <summary>Why does my total look wrong?</summary>
+        <p>Check the dates under all four times and the <strong>RDO</strong> switch. PDOT adds time worked before and after the scheduled tour. Travel appears separately on the form.</p>
+      </details>
+      <details>
+        <summary>Why can’t I type in the PDF?</summary>
+        <p>Check that you exported <strong>Editable PDF</strong>. If the viewer only displays the pages, open the file in a reader with form editing support. Save and reopen the file to check your changes before sharing.</p>
+      </details>
+      <details>
+        <summary>Where did my exported slip go?</summary>
+        <p>If you chose <strong>Files</strong>, check the folder you selected or open <strong>Recents</strong> in the Files app. To keep another copy in PDOT, use <strong>Save to log</strong> in the preview.</p>
+      </details>
+    </section>
+    <section id="contact">
+      <h2>Contact support</h2>
+      <p>Email the developer for help or privacy questions. For app issues, describe what happened and include your device’s software version and the PDOT version. To find the app version, open <strong>Privacy &amp; Settings</strong> and tap <strong>About PDOT</strong>.</p>
+      <p><strong>Use sample times only.</strong> Leave out slips, officer identifiers, incident details and screenshots containing them.</p>
+      <a class="email" href="mailto:soloapps@proton.me?subject=PDOT%20Support">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+          <rect x="2" y="4.5" width="20" height="15" rx="3"/>
+          <path d="m3 6 9 7 9-7"/>
+        </svg>
+        soloapps@proton.me
+      </a>
+    </section>
+  </main>
+</div>
+<footer><span>PDOT Support</span><a href="#top">Back to top <span aria-hidden="true">&nbsp;↑</span></a></footer>
+</div>
+</body>
+</html>
