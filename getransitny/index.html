@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#07172b">
+  <title>GeTransitNY Support · დახმარება</title>
+  <style>
+    :root { color-scheme: dark; --sky: #74e8ff; --lilac: #cea7ff; --rule: #ffffff29 }
+    * { box-sizing: border-box }
+    body {
+      margin: 0; color: #e3ebff; font: 1rem/1.6 system-ui, sans-serif;
+      background: radial-gradient(ellipse at 95% 0, #5941c966, transparent 35rem),
+                  radial-gradient(ellipse at 0 20%, #177bc14d, transparent 40rem),
+                  linear-gradient(150deg, #07172b, #151035);
+    }
+    main { max-width: 72rem; margin: auto; padding: 1rem clamp(1rem, 4vw, 3.5rem) 2rem }
+    a { color: var(--sky); text-underline-offset: .22em; overflow-wrap: anywhere }
+    a:hover { color: white }
+    a:focus-visible { outline: 3px solid #ffc683; outline-offset: 4px; border-radius: .25rem }
+    header, nav, footer, .brand { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.2rem }
+    header, footer { justify-content: space-between }
+    nav a, footer a { display: inline-block; padding-block: .6rem; min-height: 2.8rem }
+    .brand { color: white; font-size: 1.22rem; font-weight: 700; gap: .7rem }
+    h1, h2, h3 { color: white; margin: 0; line-height: 1.3 }
+    h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin: 2.25rem 0 1rem }
+    h1 span { overflow-wrap: anywhere; max-width: 100%; color: var(--lilac); font-size: .8em; display: inline-block }
+    .email {
+      display: inline-block; max-width: 100%; padding: .8rem 1.2rem; border-radius: 1rem;
+      color: #07172b; background: var(--sky); font-weight: 700; margin-bottom: 2rem;
+    }
+    .email:hover { color: #07172b; background: white }
+    .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem }
+    section { padding: clamp(1rem, 2.4vw, 1.75rem); background: #091731b8; border: 1px solid var(--rule);
+              border-radius: 1.5rem; scroll-margin-top: 1rem; overflow-wrap: anywhere }
+    section:target { border-color: var(--sky) }
+    h2 { font-size: 1.5rem; color: var(--sky) }
+    [lang="ka"] h2 { color: var(--lilac) }
+    h3 { font-size: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--rule) }
+    ol { padding-inline-start: 1.4rem }
+    li { padding-inline-start: .25rem; margin-bottom: .5rem }
+    li::marker { color: var(--sky); font-weight: bold }
+    p { margin: .5rem 0 1.1rem }
+    .note { font-size: .925rem; color: #b9c9ea; margin-bottom: 0 }
+    footer { margin-top: 1.25rem }
+    @media (max-width: 50rem) { .columns { grid-template-columns: minmax(0, 1fr) } }
+  </style>
+</head>
+<body>
+  <main id="top">
+    <header>
+      <div class="brand">
+        <svg aria-hidden="true" width="55" height="16" viewBox="0 0 55 16" fill="#07172b" stroke="#74e8ff" stroke-width="2.5">
+          <path d="M6 8H49"/><circle cx="6" cy="8" r="4.5" fill="white"/>
+          <circle cx="27.5" cy="8" r="4.5"/><circle cx="49" cy="8" r="4.5"/>
+        </svg>
+        GeTransitNY
+      </div>
+      <nav aria-label="Language / ენა">
+        <a href="#en" hreflang="en">English</a>
+        <a href="#ka" lang="ka" hreflang="ka">ქართული</a>
+      </nav>
+    </header>
+    <h1>Support <span lang="ka">დახმარება</span></h1>
+    <a id="email" class="email" href="mailto:soloapps@proton.me">soloapps@proton.me</a>
+    <div class="columns">
+      <section id="en" aria-labelledby="report-en" tabindex="-1">
+        <h2 id="report-en">Report a problem</h2>
+        <ol>
+          <li>Use the <a href="#email">support email</a> to tell us the line, station or stop and approximate time in New York.</li>
+          <li>Describe what you expected and what the app showed. For a translation issue, quote the phrase in the alert.</li>
+          <li>Leave out personal details, home addresses and screenshots showing your location.</li>
+        </ol>
+        <h3>Do I need to sign in or share my location?</h3>
+        <p>No. Choose a station or stop as your starting point. Location access lets you start from Current Location.</p>
+        <h3>How do I switch languages?</h3>
+        <p>Tap the globe next to the search field on the home screen and choose a language.</p>
+        <h3>Why do departure times differ?</h3>
+        <p>The trip planner uses published schedules. Live times at stops and stations are estimates that can change. Check the latest MTA notices before traveling.</p>
+        <h3>Why is part of an alert in English?</h3>
+        <p>Some wording has no Georgian translation yet. Tap a translated alert to compare it with the original MTA notice.</p>
+        <p class="note">GeTransitNY is an independent app with no affiliation to the MTA.</p>
+      </section>
+      <section id="ka" lang="ka" aria-labelledby="report-ka" tabindex="-1">
+        <h2 id="report-ka">შეგვატყობინეთ პრობლემის შესახებ</h2>
+        <ol>
+          <li>მოგვწერეთ <a href="#email">ელფოსტაზე</a>. მიუთითეთ ხაზი, სადგური ან გაჩერება და შემთხვევის სავარაუდო დრო ნიუ-იორკის დროით.</li>
+          <li>აღწერეთ, რას ელოდით და რა გაჩვენათ აპმა. თუ პრობლემა თარგმანს ეხება, დაურთეთ შესაბამისი ფრაზა შეტყობინებიდან.</li>
+          <li>ნუ გამოგვიგზავნით პირად მონაცემებს, სახლის მისამართს ან ეკრანის სურათს, რომელზეც თქვენი მდებარეობა ჩანს.</li>
+        </ol>
+        <h3>აუცილებელია ანგარიშში შესვლა ან მდებარეობის გაზიარება?</h3>
+        <p>არა. საწყის წერტილად აირჩიეთ სადგური ან გაჩერება. თუ აპს მდებარეობაზე წვდომას მისცემთ, მარშრუტის დაგეგმვას თქვენი ამჟამინდელი მდებარეობიდანაც შეძლებთ.</p>
+        <h3>როგორ შევცვალო ენა?</h3>
+        <p>მთავარ ეკრანზე შეეხეთ საძიებო ველის გვერდით მდებარე გლობუსის ხატულას და აირჩიეთ ენა.</p>
+        <h3>რატომ განსხვავდება გამგზავრების დრო?</h3>
+        <p>მარშრუტის დაგეგმვისას აპი გამოქვეყნებულ განრიგს იყენებს. სადგურებსა და გაჩერებებზე რეალურ დროში ნაჩვენები დრო სავარაუდოა და შეიძლება შეიცვალოს. მგზავრობამდე გადაამოწმეთ MTA-ს უახლესი ცნობები.</p>
+        <h3>რატომ არის შეტყობინების ნაწილი ინგლისურად?</h3>
+        <p>ზოგიერთი ფრაზა ჯერ არ არის ნათარგმნი ქართულად. შეეხეთ ნათარგმნ შეტყობინებას და შეადარეთ ის MTA-ს ორიგინალს.</p>
+        <p class="note">GeTransitNY დამოუკიდებელი აპია და MTA-სთან არ არის დაკავშირებული.</p>
+      </section>
+    </div>
+    <footer>
+      <a href="privacy.html">Privacy policy · <span lang="ka">კონფიდენციალურობის პოლიტიკა</span></a>
+      <a href="#top">Back to top · <span lang="ka">დასაწყისში დაბრუნება</span></a>
+    </footer>
+  </main>
+</body>
+</html>
