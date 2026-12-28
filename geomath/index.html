@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Help with GeoMath lessons, Georgian pronunciation, tracing, quizzes and math. Find support in English and Georgian and contact Solo Apps.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#fffaf0">
+  <title>GeoMath · Support | GeoMath · დახმარება</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fffaf0;
+      --ink: #183e37;
+      --forest: #094d42;
+      --teal: #096b5c;
+      --line: #d7dece;
+      --honey: #ffda71;
+      --soft: #47645b;
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      padding: 0 clamp(1rem, 5vw, 4rem);
+      color: var(--ink);
+      background: var(--paper);
+      font: 1.0625rem/1.65 system-ui, -apple-system, sans-serif;
+      -webkit-text-size-adjust: 100%;
+      overflow-wrap: anywhere;
+    }
+    main { max-width: 64rem; margin: auto }
+    #ka:not(:target), #ka:target + #en { display: none }
+    main > div:focus { outline: none }
+    [lang=ka] { line-height: 1.75 }
+    header, footer, .identity, .languages { display: flex; align-items: center }
+    header, footer { justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1.5rem 0 }
+    header { border-bottom: 1px solid var(--line) }
+    footer { border-top: 1px solid var(--line); color: var(--soft); font-size: .94rem }
+    .identity { gap: .875rem; color: var(--forest); text-decoration: none }
+    .identity b { font-size: 1.24rem; letter-spacing: -.02em; line-height: 1.4 }
+    .identity small { display: block; color: var(--soft); font-size: .91rem; line-height: 1.35 }
+    .mark {
+      display: grid; place-items: center; flex: none;
+      width: 3.1rem; height: 3.1rem; border-radius: 35%;
+      background: var(--forest); color: var(--honey);
+      font: 800 2.25rem/1 system-ui, sans-serif;
+      padding-bottom: .3rem;
+    }
+    a { color: var(--teal); font-weight: 650; text-underline-offset: .21em }
+    a:hover { text-decoration-thickness: 2px }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #bd551c; outline-offset: 4px }
+    .languages { border: 1px solid var(--line); padding: 3px; border-radius: 2rem; background: #fffdf8; flex-wrap: wrap }
+    .languages a {
+      display: grid; place-items: center; padding: .42rem 1rem;
+      min-height: 44px; font-size: .9375rem; color: var(--forest);
+      text-decoration: none; border-radius: 2rem;
+    }
+    .languages [aria-current] { background: var(--forest); color: white }
+    .languages a:hover { text-decoration: underline }
+    h1, h2, summary { color: var(--forest); line-height: 1.3; text-wrap: pretty }
+    h1 { font-size: clamp(2.4rem, 5.2vw, 3.75rem); letter-spacing: -.024em; margin: 0 0 .65rem; line-height: 1.12 }
+    #ka h1 { font-size: clamp(1.4rem, 6.35vw, 2.65rem); letter-spacing: -.015em; line-height: 1.35 }
+    h2 { margin: 0 0 .5rem; font-size: 1.38rem; letter-spacing: -.018em }
+    #ka h2, #ka summary { line-height: 1.55 }
+    p { margin: 0 }
+    p + p { margin-top: .85rem }
+    .heading { padding: clamp(2.15rem, 6vw, 4.35rem) 0 clamp(1.6rem, 4vw, 2.85rem) }
+    .heading p { color: var(--soft); max-width: 40rem; font-size: 1.1rem }
+    .columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 32%); gap: clamp(2rem, 5vw, 4rem); align-items: start; margin-bottom: 3.4rem }
+    .content > section + section { margin-top: 1.9rem }
+    .contact { padding: clamp(1.25rem, 3vw, 1.8rem); border-radius: 1.35rem; background: var(--forest); color: #f7fcf7; font-size: 1rem }
+    .contact h2 { color: white; margin-bottom: .8rem }
+    .contact a {
+      display: block; text-align: center; padding: .72rem .45rem; border-radius: .8rem;
+      margin: 1.15rem 0; color: #163c31; background: var(--honey); font-weight: 750;
+    }
+    .contact a:focus-visible { outline-color: white }
+    .contact p:last-child { color: #d6efe5; font-size: .94rem }
+    footer a { display: inline-block; padding: .625rem 0 }
+    @media (max-width: 49rem) {
+      .columns { grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-bottom: 2.1rem }
+      .contact a { width: fit-content; padding-inline: 1.1rem; max-width: 100% }
+    }
+    @media (max-width: 33rem) {
+      header, footer { padding: 1rem 0; gap: .7rem; align-items: flex-start; flex-direction: column }
+      .languages { width: 100% }
+      .languages a { flex: 1; padding-inline: .4rem }
+      .heading p { font-size: 1rem }
+      .contact a { width: 100%; padding-inline: .4rem }
+      h2 { font-size: 1.25rem }
+    }
+    @media print {
+      .languages { display: none }
+      .columns { display: block }
+      .contact { margin-top: 2rem; padding: 0 }
+      .contact, .contact h2, .contact p:last-child, .contact a { color: black; background: transparent }
+      .contact a { text-align: left; margin: .3rem 0; padding: 0 }
+    }
+    .content h2 { margin-bottom: 1rem }
+    details { border-top: 1px solid var(--line) }
+    details:last-child { border-bottom: 1px solid var(--line) }
+    summary {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      list-style: none; cursor: pointer; padding: 1.1rem 0;
+      font-size: 1.075rem; font-weight: 680;
+    }
+    summary::-webkit-details-marker { display: none }
+    summary::after {
+      content: ""; flex: none; margin-right: .4rem; width: .52rem; height: .52rem;
+      border: solid currentColor; border-width: 0 2px 2px 0;
+      transform: translateY(-2px) rotate(45deg);
+    }
+    details[open] summary::after { transform: translateY(2px) rotate(225deg) }
+    summary:hover { color: var(--teal); text-decoration: underline; text-underline-offset: .23em }
+    details p { color: #334f47; padding: 0 1rem 1.3rem 0 }
+    details[open] summary { padding-bottom: .65rem }
+  </style>
+</head>
+<body>
+  <main>
+    <div id="ka" lang="ka" tabindex="-1">
+      <header>
+        <a class="identity" href="index.html#ka">
+          <span class="mark" aria-hidden="true">ა</span>
+          <span><b lang="en">GeoMath</b><small lang="en">Solo Apps</small></span>
+        </a>
+        <nav class="languages" aria-label="გვერდის ენა">
+          <a href="#en" lang="en" hreflang="en">English</a>
+          <a href="#ka" lang="ka" hreflang="ka" aria-current="true">ქართული</a>
+        </nav>
+      </header>
+      <div class="heading">
+        <h1>დახმარება ოჯახებისთვის</h1>
+        <p>ინტერნეტის გარეშეც შეგიძლიათ მოუსმინოთ 33-ვე ასოს, ივარჯიშოთ წერაში, ითამაშოთ ვიქტორინა და ამოხსნათ მაგალითები.</p>
+      </div>
+      <div class="columns">
+        <div class="content">
+            <h2>ხშირად დასმული კითხვები</h2>
+            <details open>
+              <summary>როგორ შევცვალო ენა?</summary>
+              <p>გახსენით ერთ-ერთი განყოფილება — <strong>„ისწავლე“</strong>, <strong>„წერე“</strong> ან <strong>„ვიქტორინა“</strong>. შეეხეთ გლობუსს და აირჩიეთ <strong>ქართული</strong> ან <strong lang="en">English</strong>. ასოებსა და სიტყვებს ორივე შემთხვევაში ქართულად მოისმენთ.</p>
+            </details>
+            <details>
+              <summary>რატომ არ ისმის ხმა?</summary>
+              <p>განყოფილებაში <strong>„ისწავლე“</strong> აირჩიეთ ასო და შეეხეთ ღილაკს <strong>„მოუსმინე“</strong>. iPhone-ზე ან iPad-ზე გამორთეთ უხმო რეჟიმი. აუწიეთ ხმას და შეამოწმეთ, ხომ არ არის მოწყობილობასთან დაკავშირებული ყურსასმენი ან Bluetooth დინამიკი.</p>
+            </details>
+            <details>
+              <summary>როგორ მოვხაზო ასო?</summary>
+              <p>განყოფილებაში <strong>„წერე“</strong> თითი გააყოლეთ ასოს წყვეტილ კონტურს. მონასმებს შორის შეგიძლიათ თითი ეკრანს მოაშოროთ. მოხრილი ისრით ბოლო მონასმს გააუქმებთ, საშლელის ან ურნის ღილაკით კი მთელ დაფას გაასუფთავებთ.</p>
+            </details>
+            <details>
+              <summary>როგორ მოვაგროვო ვარსკვლავები ვიქტორინაში?</summary>
+              <p>შეეხეთ სურათს, მოუსმინეთ სიტყვას და აირჩიეთ მისი პირველი ასო. პასუხის არჩევის შემდეგ სიტყვას ეკრანზეც დაინახავთ. თუ შეცდით, კიდევ სცადეთ. 33 ასოდან თითოეულზე ერთ ვარსკვლავს მიიღებთ, როცა მას პირველად გამოიცნობთ.</p>
+            </details>
+            <details>
+              <summary>როგორ გადავიდე შემდეგ მაგალითზე?</summary>
+              <p>აკრიფეთ პასუხი და შეეხეთ მწვანე ღილაკს (✓). თუ პასუხი სწორია, შეეხეთ მარწყვს ან მიიტანეთ ის ცხოველთან. თუ მინიშნება გჭირდებათ, შეეხეთ ნათურას.</p>
+            </details>
+            <details>
+              <summary>სად ვნახო მათემატიკის შედეგები?</summary>
+              <p>განყოფილებაში <strong>„მათემატიკა“</strong> შეეხეთ ვარსკვლავების მთვლელს. გაიხსნება გვერდი <strong>„ჩემი შედეგები“</strong>. კბილანას ღილაკით შეგიძლიათ გაიმეოროთ მაგალითები ან ჩართოთ და გამორთოთ დონის ავტომატური აწევა. მათემატიკისა და ვიქტორინის ვარსკვლავები ცალ-ცალკე ითვლება.</p>
+            </details>
+        </div>
+        <aside class="contact" aria-labelledby="contact-ka">
+          <h2 id="contact-ka">დაგვიკავშირდით</h2>
+          <p>მშობლებო და მეურვეებო, მოგვწერეთ, რომელ მოწყობილობას იყენებთ და რა მოხდა.</p>
+          <a href="mailto:soloapps@proton.me" lang="en">soloapps@proton.me</a>
+          <p>გთხოვთ, ნუ გამოგვიგზავნით ბავშვის სახელს, ფოტოს ან სხვა პირად მონაცემებს.</p>
+        </aside>
+      </div>
+      <footer>
+        <small lang="en">© 2026 Solo Apps</small>
+        <a href="privacy.html#ka">კონფიდენციალურობის პოლიტიკა</a>
+      </footer>
+    </div>
+    <div id="en" lang="en" tabindex="-1">
+      <header>
+        <a class="identity" href="index.html">
+          <span class="mark" aria-hidden="true">ა</span>
+          <span><b lang="en">GeoMath</b><small lang="en">Solo Apps</small></span>
+        </a>
+        <nav class="languages" aria-label="Page language">
+          <a href="#en" lang="en" hreflang="en" aria-current="true">English</a>
+          <a href="#ka" lang="ka" hreflang="ka">ქართული</a>
+        </nav>
+      </header>
+      <div class="heading">
+        <h1>Help for families</h1>
+        <p>Listen to all 33 Georgian letters, practice tracing, take a quiz and work on math. All four activities work offline.</p>
+      </div>
+      <div class="columns">
+        <div class="content">
+            <h2>Frequently asked questions</h2>
+            <details open>
+              <summary>How do I switch languages?</summary>
+              <p>Open <strong>Learn</strong>, <strong>Trace</strong> or <strong>Quiz</strong> and tap the globe. Choose <strong>English</strong> or <strong lang="ka">ქართული</strong>. You’ll hear the letters and words in Georgian in either language.</p>
+            </details>
+            <details>
+              <summary>Why can’t I hear the pronunciation?</summary>
+              <p>In <strong>Learn</strong>, select a letter and tap <strong>Listen</strong>. On iPhone or iPad, turn off Silent Mode. Raise the media volume and check whether sound is going to headphones or a Bluetooth speaker.</p>
+            </details>
+            <details>
+              <summary>How do I trace a letter?</summary>
+              <p>In <strong>Trace</strong>, follow the dotted letter with your finger. You can lift your finger between strokes. The curved arrow undoes the last stroke. The eraser or trash button clears the whole board.</p>
+            </details>
+            <details>
+              <summary>How do I earn Quiz stars?</summary>
+              <p>Tap the picture to hear the word, then choose its first letter. After a guess, the written word appears. You can try again. Each of the 33 letters earns one star the first time you get it right.</p>
+            </details>
+            <details>
+              <summary>How do I get to the next math problem?</summary>
+              <p>Enter the answer and tap the checkmark. After a correct answer, tap the berry or drag it to the animal to move on. Tap the light bulb for a hint.</p>
+            </details>
+            <details>
+              <summary>Where can I review math practice?</summary>
+              <p>In <strong>Math</strong>, tap the star counter to see <strong>My progress</strong>. Tap the gear to revisit problems or change <strong>Level up automatically</strong>. Math stars and Quiz stars are counted separately.</p>
+            </details>
+        </div>
+        <aside class="contact" aria-labelledby="contact-en">
+          <h2 id="contact-en">Contact Solo Apps</h2>
+          <p>Parents and caregivers, please tell us which device you’re using and what happened.</p>
+          <a href="mailto:soloapps@proton.me" lang="en">soloapps@proton.me</a>
+          <p>Please leave out children’s names, photos and other personal details.</p>
+        </aside>
+      </div>
+      <footer>
+        <small lang="en">© 2026 Solo Apps</small>
+        <a href="privacy.html">Privacy policy</a>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
